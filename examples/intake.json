@@ -1,0 +1,9 @@
+{
+  "case": "bay-4",
+  "batch": "captured",
+  "scanner": "north-1",
+  "pairs": [
+    {"key": "p01", "zone": "dock", "trigger": "pass-1", "expected": 12, "control_missing": 9, "trial_missing": 2},
+    {"key": "p02", "zone": "dock", "trigger": "pass-2", "expected": 12, "control_missing": 4, "trial_missing": 3}
+  ]
+}

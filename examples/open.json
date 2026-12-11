@@ -1,0 +1,6 @@
+{
+  "case": "bay-4",
+  "station": "north",
+  "title": "Bay 4 paper labels",
+  "zones": [{"key": "dock", "shelf": "rack-N", "target": 2}]
+}

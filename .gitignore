@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.book.json
+*.book.json.lock
+.pytest_cache/
