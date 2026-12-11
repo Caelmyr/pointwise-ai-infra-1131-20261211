@@ -6,6 +6,7 @@ from .handoffs import service as handoffs
 from .manifests import service as manifests
 from .origins import service as origins
 from .reconciler import service as reconciler
+from .robustness import service as robustness
 from .transcripts import service as transcripts
 from .wire import ensure
 
@@ -23,6 +24,8 @@ READS = {
     'diagnose': evidence.diagnose,
     'stratify': evidence.stratify,
     'compare': evidence.comparison,
+    'robustness': robustness.robustness,
+    'exclusion': robustness.robustness,
     'draft': manifests.draft,
     'fit-reader': manifests.fit_reader,
     'sizes': manifests.document_sizes,

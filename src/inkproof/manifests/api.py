@@ -13,7 +13,8 @@ def intent(entry, request):
     selected = list(request.zones) or sorted(declared)
     ensure(all(zone in declared for zone in selected), 'order contains an unknown zone', 404)
     return {'case': request.case, 'order': request.order, 'reader': request.reader,
-            'policy': request.policy, 'zones': selected, 'seal': sealed(entry)['proof']}
+            'policy': request.policy, 'zones': selected, 'gate': request.gate,
+            'seal': sealed(entry)['proof']}
 
 
 def establish(entry, request):

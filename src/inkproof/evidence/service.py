@@ -2,6 +2,7 @@
 
 from ..collections.api import load
 from ..origins.api import revision
+from ..robustness.api import zone_reports as robustness_reports
 from ..transcripts.api import rows
 from ..wire import count, ensure, fields, tag
 from .api import record, report_rows
@@ -25,6 +26,7 @@ def diagnose(book, packet):
     counts = {state: 0 for state in ('approved', 'unreviewed', 'held')}
     for row in reports:
         counts[row['state']] += 1
+    robust = robustness_reports(entry, [zone] if zone is not None else None, version)
     return {
         'case': packet['case'],
         'edition': version,
@@ -32,6 +34,13 @@ def diagnose(book, packet):
         'zones': reports,
         'states': counts,
         'observed_delta': sum(row['paired']['observed_delta'] for row in reports),
+        'robustness': {
+            'threshold': robust[0]['threshold'],
+            'zones': robust,
+            'certified_zones': [row['zone'] for row in robust if row['verdict']['certified']],
+            'blocked_zones': [row['zone'] for row in robust
+                              if not row['verdict']['certified']],
+        },
     }
 
 

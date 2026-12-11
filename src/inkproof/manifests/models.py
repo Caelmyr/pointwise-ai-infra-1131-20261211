@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from ..robustness.models import parse_gate
 from ..wire import canonical, digest, ensure, fields, tag
 
 
@@ -15,18 +16,20 @@ class PlanRequest:
     policy: str
     reader: str
     zones: tuple[str, ...]
+    gate: str | None = None
 
     @classmethod
     def parse(cls, packet):
-        fields(packet, ('case', 'order', 'policy', 'reader'), ('zones',))
+        fields(packet, ('case', 'order', 'policy', 'reader'), ('zones', 'gate'))
         policy = tag(packet['policy'], 'policy')
         ensure(policy in POLICIES, 'unknown archive policy')
         zones = packet.get('zones', [])
         ensure(isinstance(zones, list) and len(zones) <= 12, 'expected an array of zones')
         listed = tuple(sorted(tag(zone, 'zone') for zone in zones))
         ensure(len(set(listed)) == len(listed), 'duplicate requested zone')
+        gate = parse_gate(packet.get('gate')) if 'gate' in packet else None
         return cls(tag(packet['case'], 'case'), tag(packet['order'], 'order'), policy,
-                   tag(packet['reader'], 'reader'), listed)
+                   tag(packet['reader'], 'reader'), listed, gate)
 
 
 def package(kind, zones, body):
